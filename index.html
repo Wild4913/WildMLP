@@ -49,7 +49,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:18px;pa
 .brand{display:flex;align-items:center;gap:14px;font-weight:1000;letter-spacing:.5px}
 .brand img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,16,183,.7))}
 .brand span{font-size:clamp(30px,5vw,58px);text-shadow:0 0 26px rgba(255,16,183,.75)}
-.badge{padding:11px 16px;border:2px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(255,255,255,.08);color:var(--muted);backdrop-filter:blur(10px);font-weight:800}
+.badge{padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted);backdrop-filter:blur(10px);font-weight:800}
 .hero{display:grid;grid-template-columns:1fr .92fr;gap:34px;align-items:center;padding:28px 0 52px}
 h1{font-size:clamp(44px,7vw,92px);line-height:.9;margin:0 0 18px;font-weight:1000}
 .grad{background:linear-gradient(90deg,#fff,#ffd0f4 35%,var(--pink) 70%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -129,17 +129,6 @@ html.fxd .fx-gl{animation-name:fxgd}
 #mb.blue #mbtn:before{opacity:1}
 @keyframes bshim{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 #mbtn:active{transform:scale(.86)}
-.vol{position:absolute;right:100%;top:0;height:52px;padding-right:10px;display:flex;align-items:center;opacity:0;pointer-events:none;transform:translateX(12px);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1)}
-#mb:hover .vol,#mb:focus-within .vol{opacity:1;pointer-events:auto;transform:none}
-.vol-in{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:rgba(20,6,36,.82);border:1px solid rgba(240,215,170,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 16px rgba(240,215,170,.25);transition:border-color .6s,box-shadow .7s}
-#mb.blue .vol-in{border-color:rgba(60,150,255,.7);box-shadow:0 0 16px rgba(60,150,255,.4)}
-#vol{-webkit-appearance:none;appearance:none;width:110px;height:18px;margin:0;background:transparent;cursor:pointer;--c:#f7e8c8;--p:45%}
-#mb.blue #vol{--c:#5aaaff}
-#vol::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--p),rgba(255,255,255,.22) var(--p))}
-#vol::-moz-range-track{height:5px;border-radius:5px;background:rgba(255,255,255,.22)}
-#vol::-moz-range-progress{height:5px;border-radius:5px;background:var(--c)}
-#vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;border-radius:50%;background:var(--c);border:0;box-shadow:0 0 8px var(--c)}
-#vol::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--c);border:0;box-shadow:0 0 8px var(--c)}
 #mbtn.off .w,#mbtn:not(.off) .x{display:none}
 .pop:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:ripple .55s ease-out forwards}
 .pop svg{animation:popi .45s}
@@ -208,7 +197,7 @@ header{gap:10px;padding:18px 0 4px}
 <body>
 
 <!-- Кнопка музыки -->
-<div id="mb"><div class="vol"><div class="vol-in"><input id="vol" type="range" min="0" max="100" step="1" value="45" aria-label="Громкость музыки"></div></div><button id="mbtn" class="off" aria-label="Музыка вкл/выкл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 5.5a9 9 0 0 1 0 13"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+<div id="mb"><button id="mbtn" class="off" aria-label="Музыка вкл/выкл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 5.5a9 9 0 0 1 0 13"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
 <div id="gl"></div>
 <!-- Окно «бонусы» -->
 <div id="bonus" aria-hidden="true">
@@ -455,21 +444,17 @@ header{gap:10px;padding:18px 0 4px}
   var MUSIC='music/';var P={};['click.MP3','glitch_click.mp3'].forEach(function(s){P[s]=new Audio(MUSIC+s);P[s].preload='auto'});
   function snd(s,v){try{var n=P[s].cloneNode();n.volume=v;var p=n.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
   function pop(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},600)}
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a[href]');if(t)snd('click.MP3',.6)});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button,#logo');if(t&&!t.hasAttribute('data-gl'))snd('click.MP3',.6)});
   [mbtn,bx].forEach(function(b){b.addEventListener('click',function(){pop(b)})});
 
   /* музыка: автозапуск; если браузер запретил — стартует при первом касании/клике */
   var bgm=new Audio(MUSIC+'Home.m4a');bgm.loop=true;bgm.volume=.45;bgm.preload='auto';
-  var userOff=false,vol=$('vol');
-  function setVol(v){v=Math.max(0,Math.min(100,v));bgm.volume=v/100;vol.value=v;vol.style.setProperty('--p',v+'%')}
-  var sv=45;try{var q=localStorage.getItem('mlw_vol');if(q!==null&&!isNaN(+q))sv=+q}catch(e){}
-  setVol(sv);
-  vol.addEventListener('input',function(){setVol(+vol.value);try{localStorage.setItem('mlw_vol',vol.value)}catch(e){}});
+  var userOff=false;
   function ui(){mbtn.classList.toggle('off',bgm.paused)}
   bgm.addEventListener('play',ui);bgm.addEventListener('pause',ui);
   function tryPlay(){if(userOff||!bgm.paused)return;var p=bgm.play();if(p&&p.catch)p.catch(function(){})}
   tryPlay();
-  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(!mb.contains(e.target))tryPlay()},true)});
+  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(!mbtn.contains(e.target))tryPlay()},true)});
   mbtn.addEventListener('click',function(){if(bgm.paused){userOff=false;var p=bgm.play();if(p&&p.catch)p.catch(function(){})}else{userOff=true;bgm.pause()}});
 
   /* кнопка музыки при прокрутке */
