@@ -9,11 +9,9 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;background:radial-gradient(circle at 15% 10%,rgba(255,16,183,.42),transparent 28%),radial-gradient(circle at 88% 18%,rgba(73,231,255,.2),transparent 24%),radial-gradient(circle at 50% 85%,rgba(141,60,255,.34),transparent 42%),linear-gradient(135deg,#07000d,#180029 52%,#080010);background-attachment:fixed;overflow-x:hidden}
 
-/* ===== Сетка звёзд + мягкое мерцание ===== */
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 82%);-webkit-mask-image:linear-gradient(#000,transparent 82%);animation:gridTwinkle 7s ease-in-out infinite}
 @keyframes gridTwinkle{0%,100%{opacity:.45}50%{opacity:.28}}
 
-/* ===== Анимированный фон ===== */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
 .orb.o1{width:420px;height:420px;left:-120px;top:8%;background:rgba(255,16,183,.30);animation:drift1 34s ease-in-out infinite}
@@ -28,7 +26,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;ba
 .spark{position:absolute;bottom:-20px;border-radius:50%;opacity:0;animation:rise linear infinite;will-change:transform,opacity}
 @keyframes rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.8}80%{opacity:.5}100%{transform:translate3d(var(--dx,30px),-110vh,0) scale(1.1);opacity:0}}
 
-/* медленные полупрозрачные пузырьки */
 .bubble{position:absolute;bottom:-60px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.14),transparent 60%);opacity:0;animation:bubble linear infinite;will-change:transform,opacity}
 @keyframes bubble{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.55}85%{opacity:.35}100%{transform:translate3d(var(--dx,40px),-115vh,0);opacity:0}}
 
@@ -43,7 +40,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;ba
 .shoot.s3{top:64%;animation-delay:4s;animation-duration:22s;background:linear-gradient(90deg,transparent,rgba(255,16,183,.85))}
 @keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}2%{opacity:.9}9%{opacity:0}10%,100%{transform:translate(1500px,480px) rotate(18deg);opacity:0}}
 
-/* ===== Контент ===== */
 .wrap{width:min(1180px,92vw);margin:auto;position:relative;z-index:1}
 header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 0}
 .brand{display:flex;align-items:center;gap:14px;font-weight:1000;letter-spacing:.5px}
@@ -66,7 +62,7 @@ h1{font-size:clamp(44px,7vw,92px);line-height:.9;margin:0 0 18px;font-weight:100
 .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .link-card{min-height:245px;text-decoration:none;color:var(--text);position:relative;overflow:hidden;border-radius:30px;border:1px solid var(--line);background:var(--panel);box-shadow:0 18px 45px rgba(0,0,0,.28);transition:.22s}
 .link-card:hover{transform:translateY(-6px);border-color:rgba(255,16,183,.7);box-shadow:0 24px 60px rgba(255,16,183,.18)}
-/* Пропорция картинок 38:17 (760×340) — одинаково на ПК и телефоне */
+
 .link-card img{width:100%;aspect-ratio:38/17;height:auto;object-fit:cover;object-position:center;display:block;background:#12001e}
 .link-card:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,0,16,.92),transparent 58%);pointer-events:none}
 .link-text{position:absolute;left:18px;right:54px;bottom:17px;z-index:1}
@@ -78,17 +74,16 @@ h1{font-size:clamp(44px,7vw,92px);line-height:.9;margin:0 0 18px;font-weight:100
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
 .product{text-decoration:none;color:var(--text);border-radius:28px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.08);transition:.22s;display:block;box-shadow:0 0 28px rgba(255,42,42,.45)}
 .product:hover{transform:translateY(-5px);box-shadow:0 0 44px rgba(255,42,42,.7)}
-/* Пропорция картинок 55:19 (1100×380) — одинаково на ПК и телефоне */
+
 .product img{width:100%;aspect-ratio:55/19;height:auto;object-fit:cover;object-position:center;display:block;background:#140021}
 .product span{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px}
 .product b{font-size:22px}
 .product em{font-style:normal;color:var(--cyan);font-weight:1000}
 
-/* ===== Донат ===== */
 .donate-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .donate{display:block;text-decoration:none;color:var(--text);border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 18px 45px rgba(0,0,0,.28);transition:.22s}
 .donate:hover{transform:translateY(-5px);border-color:rgba(73,231,255,.65)}
-/* Пропорция картинок 38:17 (760×340) */
+
 .donate img{width:100%;aspect-ratio:38/17;height:auto;object-fit:cover;object-position:center;display:block;background:#140021}
 .donate-body{padding:18px 22px 22px}
 .donate b{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:22px;margin-bottom:8px}
@@ -100,10 +95,8 @@ footer{text-align:center;color:var(--muted);padding:30px 0 42px;position:relativ
 @media(max-width:920px){.hero{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}.donate-list{grid-template-columns:1fr 1fr}.orb{filter:blur(55px)}}
 @media(max-width:620px){header{align-items:flex-start;flex-direction:column}.badge{font-size:14px}.links,.products,.donate-list{grid-template-columns:1fr}.orb.o1{width:280px;height:280px}.orb.o2{width:240px;height:240px}.orb.o3{width:320px;height:320px}.orb.o4,.orb.o5{display:none}}
 
-/* Если у человека включено «уменьшить движение» — анимации отключаются */
 @media(prefers-reduced-motion:reduce){body:before,.orb,.spark,.bubble,.twinkle,.shoot{animation:none!important}.spark,.bubble,.twinkle,.shoot{display:none}}
 
-/* ===== Заставка: неоновое кольцо ===== */
 #ic,#it{position:fixed;left:0;top:0;pointer-events:none}
 #it{z-index:9997;mix-blend-mode:multiply}
 #ic{z-index:9998}
@@ -112,10 +105,8 @@ footer{text-align:center;color:var(--muted);padding:30px 0 42px;position:relativ
 html.fxd .fx-gl{animation-name:fxgd}
 @keyframes fxgd{0%{transform:translate(-8px,0) skewX(-8deg);filter:drop-shadow(5px 0 #0ff) drop-shadow(-5px 0 #f0f)}25%{transform:translate(8px,2px);filter:drop-shadow(-4px 0 #0ff) drop-shadow(4px 0 #f0f);clip-path:inset(10% 0 55% 0)}50%{transform:translate(-3px,-2px) skewX(5deg);clip-path:inset(50% 0 10% 0)}75%{transform:translate(4px,0);clip-path:none;filter:drop-shadow(3px 0 #0ff)}100%{transform:none;filter:none}}
 
-/* ===== Логотип ===== */
 #logo{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-/* ===== Кнопка музыки ===== */
 #mb{position:fixed;top:14px;right:14px;z-index:9500;transform-origin:100% 0;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .5s}
 #mb.mini{transform:scale(.62);filter:brightness(.6)}
 #mb.away{transform:translateY(-150%) scale(.62)}
@@ -135,7 +126,6 @@ html.fxd .fx-gl{animation-name:fxgd}
 @keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
 @keyframes popi{40%{transform:scale(.7) rotate(-14deg)}70%{transform:scale(1.2) rotate(8deg)}}
 
-/* ===== Таймер сервера ===== */
 .cd{text-align:center;margin:0 0 26px;padding:18px 14px;border-radius:26px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
 .cd-l{color:var(--muted);font-weight:800;font-size:clamp(15px,2.4vw,20px);margin-bottom:10px}
 .cd-t{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,2vw,16px)}
@@ -143,7 +133,6 @@ html.fxd .fx-gl{animation-name:fxgd}
 .cd-t i{font-style:normal;font-weight:1000;font-size:clamp(30px,7vw,56px);line-height:1;color:var(--pink)}
 .cd-t small{display:block;margin-top:6px;color:var(--muted);font-weight:700;font-size:13px}
 
-/* ===== Вкладка «СКОРО» ===== */
 .soon{position:relative;isolation:isolate;padding:28px;text-align:center}
 .soon-bg{position:absolute;inset:0;z-index:-1;border-radius:36px;border:1px solid rgba(73,231,255,.55);background:linear-gradient(135deg,rgba(0,90,160,.5),rgba(0,200,255,.16));box-shadow:0 25px 70px rgba(0,0,0,.25),0 0 50px rgba(0,190,255,.28),inset 0 0 40px rgba(0,190,255,.12);animation:sbg 2.6s steps(1,end) infinite}
 .soon-bg:before{content:"";position:absolute;inset:-2px;border-radius:38px;border:2px solid rgba(255,0,200,.55);opacity:0;animation:sedge 3.1s steps(1,end) infinite}
@@ -155,7 +144,7 @@ html.fxd .fx-gl{animation-name:fxgd}
 .bq:active{transform:scale(.96)}
 @keyframes bqg{0%,100%{transform:none;text-shadow:none}30%{transform:translate(2px,0);text-shadow:2px 0 rgba(255,0,200,.6),-2px 0 rgba(0,255,255,.6)}31%{transform:none;text-shadow:none}68%{transform:translate(-2px,1px);text-shadow:-2px 0 rgba(255,0,200,.6),2px 0 rgba(0,255,255,.6)}69%{transform:none;text-shadow:none}}
 .soon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-/* Картинки 760×340 (38:17) */
+
 .sb{display:block;position:relative;aspect-ratio:38/17;border-radius:28px;overflow:hidden;border:1px solid rgba(73,231,255,.5);background:linear-gradient(135deg,#00243f,#003a5e);box-shadow:0 0 28px rgba(0,190,255,.3);transition:.22s;animation:sbx 3.2s steps(1,end) infinite}
 .sb+.sb{animation-duration:3.9s;animation-delay:-1.4s}
 .sb+.sb:before{animation-duration:3.9s;animation-delay:-1.4s}
@@ -165,7 +154,6 @@ html.fxd .fx-gl{animation-name:fxgd}
 @keyframes sbl{7%{opacity:1}9%{opacity:0}43%{opacity:.9}46%{opacity:0}81%{opacity:.7}83%{opacity:0}}
 .sb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
 
-/* ===== Окно «бонусы» (киберпанк) ===== */
 #bonus{position:fixed;inset:0;z-index:9000;display:none;overflow:hidden;color:#dff6ff;background:radial-gradient(circle at 50% 45%,#004070,#001428 72%)}
 #bonus.show{display:block}
 #bonus:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,220,255,.07) 0 1px,transparent 1px 4px);animation:scan 6s linear infinite}
@@ -183,7 +171,6 @@ html.glitching #gl{display:block}
 html.glitching .wrap,html.glitching footer{animation:pgl .2s steps(1,end) infinite}
 @keyframes pgl{0%{transform:none}20%{transform:translate(-6px,0) skewX(-2deg)}40%{transform:translate(8px,1px)}60%{transform:translate(-3px,0);clip-path:inset(30% 0 40% 0)}80%{transform:translate(5px,-1px);clip-path:none}}
 
-/* ===== Телефон: ближе друг к другу ===== */
 @media(max-width:620px){
 header{gap:10px;padding:18px 0 4px}
 .hero{gap:22px;padding:10px 0 24px}
@@ -195,34 +182,25 @@ header{gap:10px;padding:18px 0 4px}
 </style>
 </head>
 <body>
-
-<!-- Кнопка музыки -->
 <div id="mb"><button id="mbtn" class="off" aria-label="Музыка вкл/выкл"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M19 5.5a9 9 0 0 1 0 13"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
 <div id="gl"></div>
-<!-- Окно «бонусы» -->
 <div id="bonus" aria-hidden="true">
   <button id="bx" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="bmsg"><span>К сожалению, вам ещё не суждено это узнать</span></div>
 </div>
-
-<!-- Анимированный фон -->
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="orb o5"></i>
   <i class="shoot"></i><i class="shoot s2"></i><i class="shoot s3"></i>
   <div id="fx"></div>
 </div>
-
 <div class="wrap">
-
 <header>
   <div class="brand">
-    <!-- КАРТИНКА: логотип (PNG/WebP с прозрачным фоном, ~300×300 px) -->
     <img id="logo" src="images/logo.png" alt="Wild MLP logo" draggable="false">
     <span>My Little Wild</span>
   </div>
   <div class="badge">Дружба • Арты • Мемы • Стримы</div>
 </header>
-
 <main class="hero">
   <section>
     <h1><span class="grad">Дикий‑движ</span><br>в одном месте</h1>
@@ -233,55 +211,39 @@ header{gap:10px;padding:18px 0 4px}
     </div>
   </section>
   <section class="hero-art">
-    <!-- КАРТИНКА: главный арт справа (~1000×1000 px). Если файла нет — блок сам скрывается -->
     <img src="images/hero.png" alt="" onerror="this.closest('.hero-art').style.display='none';this.closest('.hero').style.gridTemplateColumns='1fr'">
   </section>
 </main>
-
 <section class="section">
   <h2>Ссылочки сообщества</h2>
   <p>Каждая площадка получила свою картинку по настроению~</p>
   <div class="links">
-
     <a class="link-card" href="https://t.me/WildMLP" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Телеграм (760×340 px) -->
       <img src="images/telegram.jpg" alt="Телеграм">
       <span class="link-text"><b>Телеграм</b><small>Самые свежие Поне</small></span><span class="go">↗</span>
     </a>
-
     <a class="link-card" href="https://discord.gg/yj39bvxWJD" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Дискорд (760×340 px) -->
       <img src="images/discord.jpg" alt="Дискорд">
       <span class="link-text"><b>Дискорд</b><small>Голос, общение и движ</small></span><span class="go">↗</span>
     </a>
-
     <a class="link-card" href="https://www.tiktok.com/@my_little_wild" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: ТикТок (760×340 px) -->
       <img src="images/tiktok.jpg" alt="ТикТок">
       <span class="link-text"><b>ТикТок</b><small>Новости, обзоры и мемы-ы-ы</small></span><span class="go">↗</span>
     </a>
-
     <a class="link-card" href="https://www.twitch.tv/wildmlp" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Твич (760×340 px) -->
       <img src="images/twitch.jpg" alt="Твич">
       <span class="link-text"><b>Твич</b><small>Ламповые стримы и живой контентик</small></span><span class="go">↗</span>
     </a>
-
     <a class="link-card" href="https://youtube.com/@my_little_wild?si=uSazLRRcwVCp8_aP" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Ютуб (760×340 px) -->
       <img src="images/youtube.jpg" alt="Ютуб">
       <span class="link-text"><b>Ютуб</b><small>Тоже самое что и в ТикТоке</small></span><span class="go">↗</span>
     </a>
-
     <a class="link-card" href="https://derpibooru.org/profiles/Wild4913" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Дерпибуру (760×340 px) -->
       <img src="images/derpibooru.jpg" alt="Дерпибуру">
       <span class="link-text"><b>Дерпибуру</b><small>Арты по моей ос~</small></span><span class="go">↗</span>
     </a>
-
   </div>
 </section>
-
 <section class="section shop">
   <div class="cd">
     <div class="cd-l">сервер закроется через:</div>
@@ -292,75 +254,56 @@ header{gap:10px;padding:18px 0 4px}
   <p>Все измерения ограничены 10 000 блоков в каждую сторону. По правилам запрещено оскорблять, гриферить, читерить, провоцировать игроков и использовать экстремистскую символику.</p>
   <p>Сервер платный! Есть два вида проходок: проходка до конца работы сервера - за 100 рублей; бесплатная проходка, которую получают медийные личности, те, кто мне помогал, и те, кто активен в моих чатах, дополнительная информация в тг и дс.</p>
   <div class="products">
-
     <a class="product" href="https://t.me/tribute/app?startapp=pxsT" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Проходка 100 ₽ (1100×380 px) -->
       <img src="images/pass.jpg" alt="Проходка">
       <span><b>Проходка</b><em>100 ₽</em></span>
     </a>
-
     <a class="product" href="https://t.me/tribute/app?startapp=pxt7" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Префикс (1100×380 px) -->
       <img src="images/prefix.jpg" alt="Префикс">
       <span><b>Префикс</b><em>200 ₽</em></span>
     </a>
-
   </div>
 </section>
-
 <section class="section soon">
   <div class="soon-bg"></div>
   <div class="soon-tag">СКОРО</div>
   <button class="bq" id="bq" data-gl>Какие бонусы я получу?</button>
   <div class="soon-grid">
-    <!-- КАРТИНКА 1 (760×340 px): положи файл images/soon1.jpg и поставь ссылку в href -->
     <a class="sb" href="#" target="_blank" rel="noopener"><img src="images/soon1.jpg" alt="" onerror="this.style.display='none'"></a>
-    <!-- КАРТИНКА 2 (760×340 px): images/soon2.jpg -->
     <a class="sb" href="#" target="_blank" rel="noopener"><img src="images/soon2.jpg" alt="" onerror="this.style.display='none'"></a>
   </div>
 </section>
-
 <section class="section">
   <h2>Донатики</h2>
   <p>Выберите удобный способ поддержки.</p>
   <div class="donate-list">
-
     <a class="donate" href="https://www.donationalerts.com/r/my_little_wild" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: DonationAlerts (760×340 px) -->
       <img src="images/donationalerts.jpg" alt="DonationAlerts">
       <div class="donate-body">
         <b>DonationAlerts <i>↗</i></b>
         <small>Комиссия 12% для всех видов карт</small>
       </div>
     </a>
-
     <a class="donate" href="https://t.me/tribute/app?startapp=dK6K" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: Tribute (760×340 px) -->
       <img src="images/tribute.jpg" alt="Tribute">
       <div class="donate-body">
         <b>Tribute <i>↗</i></b>
         <small>Комиссия 10% для всех видов карт, и работает через Телеграм</small>
       </div>
     </a>
-
     <a class="donate" href="https://donatepay.ru/don/My_Little_Wild" target="_blank" rel="noopener">
-      <!-- КАРТИНКА: DonatePay (760×340 px) -->
       <img src="images/donatepay.jpg" alt="DonatePay">
       <div class="donate-body">
         <b>DonatePay <i>↗</i></b>
         <small>Комиссия 9% для РФ, 17% для западных карт</small>
       </div>
     </a>
-
   </div>
 </section>
-
 </div>
-
 <footer>© My Little Wild — дружба это магия</footer>
-
 <script>
-/* Лёгкие фоновые частицы: искорки, пузырьки и мерцающие звёздочки */
+
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var fx=document.getElementById('fx');
@@ -390,9 +333,8 @@ header{gap:10px;padding:18px 0 4px}
   }
 })();
 </script>
-
 <script>
-/* ===== Заставка: неоновое кольцо из центра экрана ===== */
+
 (function(){
   var de=document.documentElement;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -421,9 +363,9 @@ header{gap:10px;padding:18px 0 4px}
     var p=Math.min((now-t0)/dur,1), r=RM*p, t=(now-t0)/1000, fade=p>.9?(1-p)/.1:1;
     A.clearRect(0,0,W,H);B.clearRect(0,0,W,H);
     var bw=mob?110:150;
-    /* окрашивание того, что проходит линия */
+
     ring(B,r-bw*.3,t,bw,'0,200,255',.22*fade);ring(B,r-bw*.25,t,bw*.65,'0,200,255',.22*fade);ring(B,r-bw*.1,t,bw*.3,'0,200,255',.25*fade);
-    /* линия + неоновое свечение */
+
     if(!mob){A.shadowBlur=28;A.shadowColor='#00cfff';ring(A,r,t,lw+30,'0,200,255',.1*fade);ring(A,r,t,lw+14,'0,200,255',.2*fade)}
     else ring(A,r,t,lw+16,'0,200,255',.2*fade);
     ring(A,r,t,lw,'0,190,255',fade);
@@ -435,19 +377,16 @@ header{gap:10px;padding:18px 0 4px}
   requestAnimationFrame(f);
 })();
 
-/* ===== Музыка, звуки, кнопки, окно, таймер ===== */
 (function(){
   var $=function(i){return document.getElementById(i)},de=document.documentElement,R=function(a,b){return a+Math.random()*(b-a)};
   var mb=$('mb'),mbtn=$('mbtn'),bonus=$('bonus'),bq=$('bq'),bx=$('bx'),gl=$('gl'),logo=$('logo');
 
-  /* звуки (положи click.MP3 и glitch_click.mp3 рядом с index.html) */
   var MUSIC='music/';var P={};['click.MP3','glitch_click.mp3'].forEach(function(s){P[s]=new Audio(MUSIC+s);P[s].preload='auto'});
   function snd(s,v){try{var n=P[s].cloneNode();n.volume=v;var p=n.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
   function pop(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},600)}
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button,#logo');if(t&&!t.hasAttribute('data-gl'))snd('click.MP3',.6)});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a[href]');if(t)snd('click.MP3',.3)});
   [mbtn,bx].forEach(function(b){b.addEventListener('click',function(){pop(b)})});
 
-  /* музыка: автозапуск; если браузер запретил — стартует при первом касании/клике */
   var bgm=new Audio(MUSIC+'Home.m4a');bgm.loop=true;bgm.volume=.45;bgm.preload='auto';
   var userOff=false;
   function ui(){mbtn.classList.toggle('off',bgm.paused)}
@@ -457,7 +396,6 @@ header{gap:10px;padding:18px 0 4px}
   ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(!mbtn.contains(e.target))tryPlay()},true)});
   mbtn.addEventListener('click',function(){if(bgm.paused){userOff=false;var p=bgm.play();if(p&&p.catch)p.catch(function(){})}else{userOff=true;bgm.pause()}});
 
-  /* кнопка музыки при прокрутке */
   var ly=pageYOffset,tm,isOpen=false,busy=false;
   addEventListener('scroll',function(){
     if(isOpen||busy)return;
@@ -467,13 +405,11 @@ header{gap:10px;padding:18px 0 4px}
     else if(dy<-2){mb.classList.remove('mini','away','in');clearTimeout(tm)}
   },{passive:true});
 
-  /* логотип: пока зажат — прыгает и меняет форму */
   var lt,lp=false,hold=0,fxBusy=false,lastFx=-1;
   function jump(){logo.style.transform='translate('+R(-14,14)+'px,'+R(-14,14)+'px) rotate('+R(-28,28)+'deg) scale('+R(.65,1.4)+','+R(.65,1.4)+') skew('+R(-18,18)+'deg,'+R(-12,12)+'deg)';logo.style.borderRadius=R(8,50)+'% '+R(8,50)+'% '+R(8,50)+'% '+R(8,50)+'% / '+R(8,50)+'% '+R(8,50)+'% '+R(8,50)+'% '+R(8,50)+'%'}
   function startHold(){hold=0;lp=true;logo.style.transition='transform .08s linear,border-radius .08s';jump();lt=setInterval(jump,90)}
   function stop(){if(!lp)return;lp=false;clearInterval(lt);logo.style.transition='transform .5s cubic-bezier(.3,1.8,.5,1),border-radius .4s';logo.style.transform='';logo.style.borderRadius=''}
 
-  /* --- клик по логотипу: случайный эффект --- */
   var GL='drop-shadow(0 0 22px rgba(255,16,183,.7))';
   function puff(){
     var r=logo.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#ff10b7','#49e7ff','#ffffff','#8d3cff'];
@@ -488,14 +424,14 @@ header{gap:10px;padding:18px 0 4px}
     function(){return[1100,[{transform:'perspective(700px) rotateY(0)'},{transform:'perspective(700px) rotateY(720deg) scale(1.15)'},{transform:'perspective(700px) rotateY(720deg)'}],'ease-in-out']},
     function(){return[1000,[{transform:'perspective(700px) rotateX(0)'},{transform:'perspective(700px) rotateX(360deg) scale(1.2)'},{transform:'perspective(700px) rotateX(360deg)'}],'ease-in-out']},
     function(){return[1300,[{transform:'rotate(0)'},{transform:'rotate(540deg) scale(.7)',offset:.6},{transform:'rotate(900deg) scale(1)'}],'cubic-bezier(.3,1.4,.5,1)']},
-    /* испарение: дым вверх, пропадает на ~2 с, возвращается */
+
     function(){setTimeout(puff,120);return[3600,[
       {offset:0,transform:'none',opacity:1,filter:'blur(0) brightness(1) '+GL},
       {offset:.2,transform:'translateY(-30px) scale(1.25)',opacity:0,filter:'blur(16px) brightness(2.2) '+GL},
       {offset:.7,transform:'translateY(-40px) scale(1.3)',opacity:0,filter:'blur(16px) '+GL},
       {offset:.85,transform:'translateY(8px) scale(.8)',opacity:.8,filter:'blur(5px) '+GL},
       {offset:1,transform:'none',opacity:1,filter:'blur(0) '+GL}],'ease-out']},
-    /* глитч-исчезновение */
+
     function(){return[3000,[
       {offset:0,transform:'none',opacity:1},
       {offset:.04,transform:'translate(-10px,0) skewX(-12deg)',opacity:1,filter:'hue-rotate(90deg) '+GL},
@@ -508,13 +444,13 @@ header{gap:10px;padding:18px 0 4px}
       {offset:.86,transform:'translate(-10px,2px) skewX(14deg)',opacity:1,filter:'invert(1) '+GL},
       {offset:.92,transform:'translate(5px,0)',opacity:.7,filter:'hue-rotate(60deg) '+GL},
       {offset:1,transform:'none',opacity:1,filter:GL}],'linear']},
-    /* чёрная дыра */
+
     function(){return[3000,[
       {offset:0,transform:'rotate(0) scale(1)',opacity:1},
       {offset:.3,transform:'rotate(900deg) scale(0)',opacity:0},
       {offset:.75,transform:'rotate(900deg) scale(0)',opacity:0},
       {offset:1,transform:'rotate(1260deg) scale(1)',opacity:1}],'cubic-bezier(.5,0,.4,1)']},
-    /* переворот + испарение */
+
     function(){setTimeout(puff,900);return[3800,[
       {offset:0,transform:'perspective(700px) rotateY(0)',opacity:1,filter:'blur(0) '+GL},
       {offset:.25,transform:'perspective(700px) rotateY(360deg)',opacity:1,filter:'blur(0) '+GL},
@@ -533,18 +469,16 @@ header{gap:10px;padding:18px 0 4px}
   ['pointerup','pointercancel'].forEach(function(ev){logo.addEventListener(ev,function(){if(hold){clearTimeout(hold);hold=0;if(ev==='pointerup')clickFx()}else stop()})});
   logo.addEventListener('contextmenu',function(e){e.preventDefault()});
 
-  /* таймер до закрытия сервера (13 декабря 2026, 00:00 по Алматы — поменяй при необходимости) */
   var END=new Date('2026-12-13T00:00:00+05:00').getTime(),h=$('cdh'),m=$('cdm'),s=$('cds');
   function z(n){return n<10?'0'+n:''+n}
   function tick(){var d=Math.max(0,END-Date.now()),q=Math.floor(d/1000);h.textContent=z(Math.floor(q/3600));m.textContent=z(Math.floor(q%3600/60));s.textContent=z(q%60);if(!d){document.querySelector('.cd-l').textContent='сервер закрыт'}}
   tick();setInterval(tick,1000);
 
-  /* окно «бонусы» */
   var bars=[],gt;for(var i=0;i<16;i++){var b=document.createElement('i');gl.appendChild(b);bars.push(b)}
   function glitch(ms){
     de.classList.add('glitching');clearInterval(gt);
     function mv(){bars.forEach(function(b){
-      /* точка выбирается так, чтобы у краёв глитчей было много, а в центре почти нет */
+
       var x,y,d,n=0;
       do{x=R(0,100);y=R(0,100);d=Math.hypot((x-50)/50,(y-50)/50)/1.414;n++}while(Math.random()>.03+.97*d*d*d&&n<40);
       var w=R(8,26);
@@ -558,14 +492,14 @@ header{gap:10px;padding:18px 0 4px}
     mb.classList.toggle('blue',on);pop(mbtn);
   }
   function openB(){
-    if(busy||isOpen)return;busy=true;snd('glitch_click.mp3',.8);
+    if(busy||isOpen)return;busy=true;snd('glitch_click.mp3',.4);
     bonus.style.transition='none';bonus.style.clipPath=inset();bonus.classList.add('show');bonus.setAttribute('aria-hidden','false');void bonus.offsetWidth;
     bonus.style.transition=EASE;bonus.style.clipPath='inset(0px 0px 0px 0px round 0px)';
     glitch(GDUR);blue(true);
     setTimeout(function(){busy=false;isOpen=true;bonus.classList.add('ready')},DUR);
   }
   function closeB(){
-    if(busy||!isOpen)return;busy=true;snd('glitch_click.mp3',.8);
+    if(busy||!isOpen)return;busy=true;snd('glitch_click.mp3',.4);
     bonus.classList.remove('ready');bonus.style.transition=EASE;bonus.style.clipPath=inset();
     glitch(GDUR);blue(false);
     setTimeout(function(){bonus.classList.remove('show');bonus.setAttribute('aria-hidden','true');busy=false;isOpen=false;ly=pageYOffset},DUR);
