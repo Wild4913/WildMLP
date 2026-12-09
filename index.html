@@ -152,13 +152,13 @@ html.fxd .fx-gl{animation-name:fxgd}
 @keyframes scan{to{background-position:0 100px}}
 
 .bscroll{position:absolute;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:84px 18px 80px;scrollbar-width:thin;scrollbar-color:rgba(73,231,255,.55) transparent}
-.bmenu{max-width:820px;margin:0 auto;display:grid;gap:18px}
+.bmenu{max-width:960px;margin:0 auto;display:grid;gap:18px}
 .lvl{border-radius:28px;overflow:hidden;border:1px solid rgba(73,231,255,.5);background:rgba(0,36,63,.72);box-shadow:0 0 28px rgba(0,190,255,.3);transition:box-shadow .3s,border-color .3s}
 .lvl:hover{box-shadow:0 0 40px rgba(0,200,255,.5)}
 .lvl.open{border-color:rgba(130,240,255,.9);box-shadow:0 0 46px rgba(0,200,255,.6)}
 .lv-btn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lv-btn:focus-visible{outline:2px solid #7ff0ff;outline-offset:-4px;border-radius:28px}
-.lv-img{position:relative;aspect-ratio:55/19;overflow:hidden;background:linear-gradient(135deg,#00243f,#003a5e)}
+.lv-img{position:relative;aspect-ratio:960/540;overflow:hidden;background:linear-gradient(135deg,#00243f,#003a5e)}
 .lv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .lv-btn>span{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:18px}
 .lv-btn b{font-size:22px;color:#e6f7ff}
@@ -561,13 +561,12 @@ header{gap:10px;padding:18px 0 4px}
   }
   bq.addEventListener('click',openB);bx.addEventListener('click',closeB);
 
-  /* --- меню уровней --- */
   var lvls=[].slice.call(document.querySelectorAll('.lvl')),sraf=0;
   function scrollToY(y){
     cancelAnimationFrame(sraf);var st=bs.scrollTop,t0=performance.now(),D=650;
     (function f(now){var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);bs.scrollTop=st+(y-st)*e;if(p<1)sraf=requestAnimationFrame(f)})(t0);
   }
-  /* прокрутка к выдвигающемуся тексту: карточка целиком, если помещается, иначе сразу к тексту */
+
   function focusLvl(l){
     var btn=l.querySelector('.lv-btn'),txt=l.querySelector('.lv-txt'),top=80,
         cardTop=l.getBoundingClientRect().top-bs.getBoundingClientRect().top+bs.scrollTop,
@@ -584,7 +583,7 @@ header{gap:10px;padding:18px 0 4px}
     });
   });
   ['wheel','touchstart'].forEach(function(ev){bs.addEventListener(ev,function(){cancelAnimationFrame(sraf)},{passive:true})});
-  /* картинки уровней: images/1_lvl.jpg, при отсутствии пробуем png/webp/jpeg, иначе остаётся пустое место */
+
   var EXT=['jpg','png','webp','jpeg'];
   function imgFail(img){
     var n=+img.getAttribute('data-ext')+1,id=img.src.match(/(\d)_lvl/);
