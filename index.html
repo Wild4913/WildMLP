@@ -159,8 +159,10 @@ html.fxd .fx-gl{animation-name:fxgd}
 #bonus:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,220,255,.07) 0 1px,transparent 1px 4px);animation:scan 6s linear infinite}
 #bonus:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,200,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle,#000,transparent 75%);mask-image:radial-gradient(circle,#000,transparent 75%)}
 @keyframes scan{to{background-position:0 100px}}
-.bmsg{position:absolute;inset:0;z-index:1;display:grid;place-items:center;padding:24px;text-align:center;font-weight:1000;font-size:clamp(24px,5vw,52px);line-height:1.25}
-.bmsg span{max-width:900px;text-shadow:0 0 18px rgba(0,200,255,.8);animation:btxt 7s steps(1,end) infinite}
+.bmsg{position:absolute;inset:0;z-index:1;display:flex;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:84px 22px 34px}
+.blist{margin:auto;max-width:820px;list-style:none;padding:0;display:grid;gap:16px;font-weight:800;font-size:clamp(16px,2.3vw,22px);line-height:1.5;text-shadow:0 0 14px rgba(0,200,255,.6);animation:btxt 7s steps(1,end) infinite}
+.blist li{position:relative;padding-left:26px}
+.blist li:before{content:"•";position:absolute;left:0;color:var(--cyan)}
 @keyframes btxt{18%{text-shadow:2px 0 rgba(255,0,200,.5),-2px 0 rgba(0,255,255,.5);transform:translateX(1px)}19%{text-shadow:0 0 18px rgba(0,200,255,.8);transform:none}64%{transform:translate(-1px,0);text-shadow:-2px 0 rgba(255,0,200,.5),2px 0 rgba(0,255,255,.5)}65%{transform:none;text-shadow:0 0 18px rgba(0,200,255,.8)}}
 #bx{position:absolute;z-index:2;left:16px;top:14px;color:#e6f3ff;background:linear-gradient(120deg,#06265e,#2f8cff,#06265e,#2f8cff);background-size:300% 300%;animation:bshim 4s ease-in-out infinite;box-shadow:0 0 16px rgba(60,150,255,.75),0 0 36px rgba(40,110,255,.45);opacity:0;transform:scale(.4) translateX(-20px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
 #bonus.ready #bx{opacity:1;transform:none;pointer-events:auto}
@@ -178,7 +180,7 @@ header{gap:10px;padding:18px 0 4px}
 .soon-grid{grid-template-columns:1fr}
 #mb{top:10px;right:10px}
 }
-@media(prefers-reduced-motion:reduce){.soon-bg,.soon-bg:before,.soon-tag,.bq,.sb,.sb:before,#bonus:before,.bmsg span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.soon-bg,.soon-bg:before,.soon-tag,.bq,.sb,.sb:before,#bonus:before,.blist{animation:none!important}}
 </style>
 </head>
 <body>
@@ -186,7 +188,13 @@ header{gap:10px;padding:18px 0 4px}
 <div id="gl"></div>
 <div id="bonus" aria-hidden="true">
   <button id="bx" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="bmsg"><span>К сожалению, вам ещё не суждено это узнать</span></div>
+  <div class="bmsg"><ul class="blist">
+    <li>В ранний доступ стабильно будет каждый длинный видос.</li>
+    <li>Экслюзивные видео будут выходить как минимум раз в пол года.</li>
+    <li>Неудачные дубли будут выходить смотря от того, насколько плохо я буду озвучивать.</li>
+    <li>Специальные закрытые стримы буду проводить, тогда когда получится. Постараюсь по чаще, но особо возможностей у меня нетю(</li>
+    <li>Правила в закрытых каналах будет такие же как в моем основном чате, но чуть мяяггхче. Но не забывайте, что мое главное правило это не мешать окружающим! Целую!</li>
+  </ul></div>
 </div>
 <div class="bg" aria-hidden="true">
   <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><i class="orb o5"></i>
@@ -505,7 +513,7 @@ header{gap:10px;padding:18px 0 4px}
     setTimeout(function(){bonus.classList.remove('show');bonus.setAttribute('aria-hidden','true');busy=false;isOpen=false;ly=pageYOffset},DUR);
   }
   bq.addEventListener('click',openB);bx.addEventListener('click',closeB);
-  ['wheel','touchmove'].forEach(function(ev){bonus.addEventListener(ev,function(e){e.preventDefault()},{passive:false})});
+  ['wheel','touchmove'].forEach(function(ev){bonus.addEventListener(ev,function(e){if(!e.target.closest('.bmsg'))e.preventDefault()},{passive:false})});
   addEventListener('keydown',function(e){
     if(!isOpen&&!busy)return;
     if(e.key==='Escape')closeB();
